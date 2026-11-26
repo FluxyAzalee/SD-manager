@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="700" prefWidth="1060" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.uga.iut2.genevent.controleur.ControleurAccueil">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16" styleClass="app-header">
+         <ImageView fitHeight="59.0" fitWidth="94.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+               <Image url="@logo.png" />
+            </image></ImageView>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button onAction="#onCreerEvenement" styleClass="btn-primary" text="+ Créer un événement" />
+        </HBox>
+    </top>
+    <center>
+        <HBox style="-fx-padding: 16; -fx-spacing: 0;">
+            <VBox spacing="8" style="-fx-padding: 0 0 0 12;" HBox.hgrow="ALWAYS">
+                <Label styleClass="section-title" text="PASSÉS" />
+                <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;" VBox.vgrow="ALWAYS">
+                    <VBox fx:id="listePasses" spacing="8" />
+                </ScrollPane>
+            </VBox>
+            <Separator orientation="VERTICAL" />
+            <VBox spacing="8" style="-fx-padding: 0 12 0 0;" HBox.hgrow="ALWAYS">
+                <Label styleClass="section-title" text="EN COURS" />
+                <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;" VBox.vgrow="ALWAYS">
+                    <VBox fx:id="listeEnCours" spacing="8" />
+                </ScrollPane>
+            </VBox>
+            <Separator orientation="VERTICAL" />
+            <VBox spacing="8" style="-fx-padding: 0 12;" HBox.hgrow="ALWAYS">
+                <Label styleClass="section-title" text="À VENIR" />
+                <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;" VBox.vgrow="ALWAYS">
+                    <VBox fx:id="listeAVenir" spacing="8" />
+                </ScrollPane>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

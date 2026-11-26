@@ -1,0 +1,125 @@
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+
+.app-header {
+    -fx-background-color: #ffb638;
+    -fx-padding: 9 16;
+}
+
+.app-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.screen-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.section-title {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #888;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-border-color: #c8c8c8;
+    -fx-border-width: 1;
+    -fx-padding: 10;
+    -fx-cursor: hand;
+}
+
+.card:hover {
+    -fx-background-color: #eef2fa;
+}
+
+.event-title {
+    -fx-font-weight: bold;
+}
+
+.event-meta {
+    -fx-text-fill: #555;
+    -fx-font-size: 12px;
+}
+
+.badge-rotation-all {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1298d2;
+}
+
+.badge-rotation-pillar {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7a4500;
+}
+
+.btn-primary {
+    -fx-base: #1298d2;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.btn-secondary {
+    -fx-base: #dcdcdc;
+}
+
+.btn-danger {
+    -fx-base: #b82020;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.btn-ghost {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: #444;
+}
+
+.form-label {
+    -fx-text-fill: #222;
+}
+
+.rule-row {
+    -fx-background-color: #f7f7f7;
+    -fx-border-color: #d0d0d0;
+    -fx-border-width: 1;
+    -fx-padding: 7;
+}
+
+.rule-preview {
+    -fx-font-size: 11px;
+    -fx-text-fill: #1298d2;
+    -fx-font-style: italic;
+}
+
+.round-header {
+    -fx-background-color: #1298d2;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-padding: 4 10;
+}
+
+.slot-cell {
+    -fx-background-color: #f0f0f0;
+    -fx-border-color: #c8c8c8;
+    -fx-border-width: 1;
+    -fx-padding: 4 8;
+    -fx-font-size: 12px;
+}
+
+.warning-label {
+    -fx-text-fill: #b82020;
+    -fx-font-size: 12px;
+}
+
+.empty-state {
+    -fx-text-fill: #999;
+    -fx-font-style: italic;
+}

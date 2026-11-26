@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/18" fx:controller="fr.uga.iut2.genevent.controleur.ControleurCreerEvenement" prefWidth="820" prefHeight="700">
+    <top>
+        <HBox styleClass="app-header" alignment="CENTER_LEFT" spacing="14">
+            <Button text="← Retour" styleClass="btn-secondary" onAction="#onRetour"/>
+            <Label text="Créer un événement" styleClass="screen-title"/>
+        </HBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: #f5f5f7; -fx-border-color: transparent;">
+            <Accordion fx:id="accordion" style="-fx-padding: 20;">
+                <panes>
+                    <TitledPane text="Infos générales" fx:id="panneauInfos">
+                        <VBox spacing="12" style="-fx-padding: 16;">
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <Label text="Titre *" prefWidth="140" styleClass="form-label"/>
+                                <TextField fx:id="champTitre" HBox.hgrow="ALWAYS" promptText="Nom de l'événement"/>
+                            </HBox>
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <Label text="Date *" prefWidth="140" styleClass="form-label"/>
+                                <DatePicker fx:id="selecteurDate" promptText="jj/mm/aaaa"/>
+                            </HBox>
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <Label text="Durée (min) *" prefWidth="140" styleClass="form-label"/>
+                                <Spinner fx:id="tourniquetDuree" editable="true" prefWidth="110">
+                                    <valueFactory><SpinnerValueFactory.IntegerSpinnerValueFactory min="5" max="480" initialValue="30"/></valueFactory>
+                                </Spinner>
+                            </HBox>
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <Label text="Lieu" prefWidth="140" styleClass="form-label"/>
+                                <TextField fx:id="champLieu" HBox.hgrow="ALWAYS" promptText="Salle, adresse..."/>
+                            </HBox>
+                            <HBox spacing="12">
+                                <Label text="Type" prefWidth="140" styleClass="form-label"/>
+                                <VBox spacing="8">
+                                    <fx:define><ToggleGroup fx:id="groupeType"/></fx:define>
+                                    <RadioButton fx:id="radioTousTous" text="Tous ↔ Tous  (chaque participant rencontre tout le monde)" toggleGroup="$groupeType"/>
+                                    <RadioButton fx:id="radioPiliers" text="Rotation Piliers  (participants tournent autour des piliers fixes)" toggleGroup="$groupeType"/>
+                                </VBox>
+                            </HBox>
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <Label text="Participants max" prefWidth="140" styleClass="form-label"/>
+                                <Spinner fx:id="tourniquetMaxParticipants" editable="true" prefWidth="110">
+                                    <valueFactory><SpinnerValueFactory.IntegerSpinnerValueFactory min="2" max="500" initialValue="20"/></valueFactory>
+                                </Spinner>
+                            </HBox>
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <Label text="Prix / pers. (€)" prefWidth="140" styleClass="form-label"/>
+                                <TextField fx:id="champPrix" promptText="0.00" prefWidth="120"/>
+                            </HBox>
+                            <HBox spacing="12">
+                                <Label text="Description" prefWidth="140" styleClass="form-label"/>
+                                <TextArea fx:id="aireDescription" HBox.hgrow="ALWAYS" prefRowCount="3" wrapText="true"/>
+                            </HBox>
+                            <HBox spacing="12">
+                                <Label text="Notes" prefWidth="140" styleClass="form-label"/>
+                                <TextArea fx:id="aireNotes" HBox.hgrow="ALWAYS" prefRowCount="2" wrapText="true"/>
+                            </HBox>
+                        </VBox>
+                    </TitledPane>
+                    <TitledPane text="Charges">
+                        <VBox spacing="12" style="-fx-padding: 16;">
+                            <Label text="Ajoutez les charges associées à l'événement (salle, traiteur, matériel…)." styleClass="event-meta"/>
+                            <VBox fx:id="listeCharges" spacing="8"/>
+                            <Button text="+ Ajouter une charge" styleClass="btn-secondary" onAction="#onAjouterCharge"/>
+                        </VBox>
+                    </TitledPane>
+                    <TitledPane text="Champs participants">
+                        <VBox spacing="12" style="-fx-padding: 16;">
+                            <Label text="Définissez les champs que les participants devront remplir lors de l'inscription." styleClass="event-meta"/>
+                            <VBox fx:id="listeChampsPerso" spacing="8"/>
+                            <Button text="+ Ajouter un champ" styleClass="btn-secondary" onAction="#onAjouterChampPerso"/>
+                        </VBox>
+                    </TitledPane>
+                    <TitledPane text="Règles de compatibilité">
+                        <VBox spacing="12" style="-fx-padding: 16;">
+                            <Label text="Toutes les règles sont combinées en ET logique. Une paire invalide est ignorée lors de la génération des rounds." styleClass="event-meta"/>
+                            <Label fx:id="erreurReglesInline" text="⚠ Définissez d'abord des champs dans la section « Champs participants »." style="-fx-text-fill: #d97706;" visible="false" managed="false" wrapText="true"/>
+                            <VBox fx:id="listeRegles" spacing="8"/>
+                            <Button text="+ Ajouter une règle" styleClass="btn-secondary" onAction="#onAjouterRegle"/>
+                        </VBox>
+                    </TitledPane>
+                </panes>
+            </Accordion>
+        </ScrollPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="12" style="-fx-padding: 16; -fx-background-color: white; -fx-border-color: #e5e7eb; -fx-border-width: 1 0 0 0;">
+            <Label fx:id="labelErreur" style="-fx-text-fill: #ef4444;" HBox.hgrow="ALWAYS"/>
+            <Button text="Annuler" styleClass="btn-secondary" onAction="#onRetour"/>
+            <Button text="Créer l'événement" styleClass="btn-primary" onAction="#onCreer"/>
+        </HBox>
+    </bottom>
+</BorderPane>
